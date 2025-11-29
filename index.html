@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IUM Home</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: "Tahoma", Arial, sans-serif;
+            background: #f7f3ff;
+            color: #222;
+        }
+
+        .page-wrapper {
+            max-width: 480px;
+            margin: 0 auto;
+            padding-bottom: 40px;
+        }
+
+        /* الشريط العلوي */
+        .topbar {
+            background: #000000;
+            color: #fff;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .ium-badge {
+            background: #ffffff;
+            color: #1a3fbf;
+            font-weight: bold;
+            border-radius: 999px;
+            padding: 6px 18px;
+            border: none;
+        }
+
+        .lang-switch {
+            background: #e7e7ee;
+            border-radius: 999px;
+            padding: 6px 18px;
+            border: none;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        /* علشان يكون الزر في النص تقريباً */
+        .header-spacer {
+            width: 64px; /* تقريباً نفس عرض IUM */
+        }
+
+        /* البانر الرئيسي */
+        .hero {
+            background: linear-gradient(135deg, #7b2ff7, #f107a3);
+            color: #fff;
+            padding: 40px 20px 32px;
+            text-align: center;
+            border-bottom-left-radius: 26px;
+            border-bottom-right-radius: 26px;
+        }
+
+        .hero-icon {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 36px;
+        }
+
+        .hero h1 {
+            margin: 0 0 12px;
+            font-size: 22px;
+        }
+
+        .hero p {
+            margin: 0 0 20px;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #f9d976, #f39f86);
+            color: #111;
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        main {
+            padding: 16px;
+            margin-top: -10px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 18px 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+        }
+
+        .card-title {
+            color: #7b2ff7;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 0 0 10px;
+        }
+
+        .card p {
+            margin: 0 0 8px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        ul {
+            margin: 0;
+            padding-right: 18px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* نموذج التسجيل */
+        .form-group {
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #d7d3ff;
+            font-size: 14px;
+        }
+
+        .radio-group { margin-top: 4px; }
+
+        .radio-group label {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(135deg, #7b2ff7, #f107a3);
+            color: #fff;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        /* جدول الدوام */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .schedule-table thead {
+            background: #ece7ff;
+        }
+
+        .schedule-table th,
+        .schedule-table td {
+            padding: 10px 6px;
+            text-align: center;
+            border-bottom: 1px solid #f0edf9;
+        }
+
+        .schedule-table tbody tr:nth-child(even) {
+            background: #faf7ff;
+        }
+
+        .schedule-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .icon-circle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-size: 12px;
+            color: #fff;
+        }
+
+        .icon-telegram { background: #0088cc; }
+        .icon-teams    { background: #464eb8; }
+        .icon-zoom     { background: #0f6feb; }
+
+        .platform-link {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* مشرفين المادة */
+        .supervisor-card {
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .supervisor-main {
+            background: #e5f9ed;
+            color: #046e3a;
+        }
+
+        .supervisor-secondary {
+            background: #e9f0ff;
+            color: #123;
+        }
+
+        .supervisor-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #15a05c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 20px;
+        }
+
+        .supervisor-secondary .supervisor-icon {
+            background: #7b2ff7;
+        }
+
+        .supervisor-text h4 {
+            margin: 0 0 4px;
+            font-size: 14px;
+        }
+
+        .supervisor-text p {
+            margin: 0;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* منصات التواصل */
+        .contact-card {
+            background: #f4efff;
+        }
+
+        .platform-btn {
+            width: 100%;
+            background: #fff;
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            color: #222;
+            font-size: 14px;
+        }
+
+        .platform-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .platform-arrow { font-size: 18px; }
+
+        .platform-teams-name {
+            color: #a020f0;
+            font-weight: bold;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 13px;
+            color: #777;
+            margin-top: 14px;
+        }
+
+        /* إظهار/إخفاء اللغات */
+        .lang-en { display: none; }
+
+        body.en .lang-en { display: block; }
+        body.en .lang-ar { display: none; }
+    </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+    <!-- الشريط العلوي (بدون N9) -->
+    <header class="topbar">
+        <div class="ium-badge">IUM</div>
+
+        <button class="lang-switch" onclick="toggleLanguage()">
+            English 🌐
+        </button>
+
+        <div class="header-spacer"></div>
+    </header>
+
+    <!-- البانر -->
+    <section class="hero">
+        <div class="hero-icon">📖</div>
+
+        <!-- عربي -->
+        <div class="lang-ar">
+            <h1>الجامعة الإسلامية بمينيسوتا</h1>
+            <p>
+                تأسس الموقع لغرَض علمي بالشراكة مع جامعة مينيسوتا الإسلامية - أمريكا.
+            </p>
+            <a href="#form" class="hero-btn">بوابة الطالب (IUM Home)</a>
+        </div>
+
+        <!-- إنجليزي -->
+        <div class="lang-en">
+            <h1>Islamic University of Minnesota</h1>
+            <p>
+                Established for scientific purposes in partnership with the Islamic University of Minnesota - USA.
+            </p>
+            <a href="#form" class="hero-btn">Student Portal (IUM Home)</a>
+        </div>
+    </section>
+
+    <main>
+        <!-- قسم تكنولوجيا المعلومات -->
+        <section class="card">
+            <div class="lang-ar">
+                <h2 class="card-title">قسم تكنولوجيا المعلومات</h2>
+                <p>
+                    يوفر قسم تكنولوجيا المعلومات مجموعة متنوعة من البرامج الدراسية التي تهدف
+                    إلى تجهيز الطلاب بالمعرفة والمهارات اللازمة.
+                </p>
+            </div>
+
+            <div class="lang-en">
+                <h2 class="card-title">Department of Information Technology</h2>
+                <p>
+                    The Department of Information Technology provides a variety of academic programs
+                    that aim to equip students with the necessary knowledge and skills.
+                </p>
+            </div>
+        </section>
+
+        <!-- المواد -->
+        <section class="card">
+            <div class="lang-ar">
+                <h2 class="card-title">المواد التي تُدَرَّس في الجامعة:</h2>
+                <ul>
+                    <li>أساسيات البرمجة</li>
+                    <li>أنظمة الشبكات</li>
+                    <li>تطوير الويب</li>
+                    <li>تصميم قواعد البيانات</li>
+                </ul>
+            </div>
+
+            <div class="lang-en">
+                <h2 class="card-title">Subjects Taught at the University:</h2>
+                <ul>
+                    <li>Programming Fundamentals</li>
+                    <li>Network Systems</li>
+                    <li>Web Development</li>
+                    <li>Database Design</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- التخصصات -->
+        <section class="card">
+            <div class="lang-ar">
+                <h2 class="card-title">تخصصات الجامعة:</h2>
+                <ul>
+                    <li>الذكاء الاصطناعي</li>
+                    <li>تطوير التطبيقات</li>
+                    <li>أمن المعلومات</li>
+                </ul>
+            </div>
+
+            <div class="lang-en">
+                <h2 class="card-title">University Majors:</h2>
+                <ul>
+                    <li>Artificial Intelligence</li>
+                    <li>Application Development</li>
+                    <li>Information Security</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- نموذج التسجيل -->
+        <section class="card" id="form">
+            <!-- عربي -->
+            <div class="lang-ar">
+                <h2 class="card-title">نموذج تسجيل الطالب</h2>
+
+                <div class="form-group">
+                    <label class="form-label">اسم الطالب</label>
+                    <input type="text" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">رقم الموبايل</label>
+                    <input type="tel" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">البريد الإلكتروني</label>
+                    <input type="email" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">تاريخ الميلاد</label>
+                    <input type="date" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <span class="form-label">التخصص:</span>
+                    <div class="radio-group">
+                        <label><input type="radio" name="major-ar"> الذكاء الاصطناعي</label>
+                        <label><input type="radio" name="major-ar"> علوم الحاسوب</label>
+                        <label><input type="radio" name="major-ar"> الأمن السيبراني</label>
+                        <label><input type="radio" name="major-ar"> أمن المعلومات</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">الجنس:</label>
+                    <select class="form-select">
+                        <option>ذكر</option>
+                        <option>أنثى</option>
+                    </select>
+                </div>
+
+                <button class="submit-btn">تسجيل</button>
+            </div>
+
+            <!-- إنجليزي -->
+            <div class="lang-en">
+                <h2 class="card-title">Student Registration Form</h2>
+
+                <div class="form-group">
+                    <label class="form-label">Student Name</label>
+                    <input type="text" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Mobile Number</label>
+                    <input type="tel" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Date of Birth</label>
+                    <input type="date" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <span class="form-label">Major:</span>
+                    <div class="radio-group">
+                        <label><input type="radio" name="major-en"> Artificial Intelligence</label>
+                        <label><input type="radio" name="major-en"> Computer Science</label>
+                        <label><input type="radio" name="major-en"> Cyber Security</label>
+                        <label><input type="radio" name="major-en"> Information Security</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Gender:</label>
+                    <select class="form-select">
+                        <option>Male</option>
+                        <option>Female</option>
+                    </select>
+                </div>
+
+                <button class="submit-btn">Register</button>
+            </div>
+        </section>
+
+        <!-- جدول الدوام بالأوقات اللي عطيتيني ياها -->
+        <section class="card">
+            <div class="lang-ar">
+                <h2 class="card-title">جدول دوام الجامعة</h2>
+                <table class="schedule-table">
+                    <thead>
+                    <tr>
+                        <th>اليوم</th>
+                        <th>الوقت</th>
+                        <th>منصة الحضور</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>الأحد</td>
+                        <td>5:00 - 6:00</td>
+                        <td>
+                            <a href="https://telegram.org" target="_blank" class="platform-link">
+                                <span class="icon-circle icon-telegram">Tg</span>
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>الإثنين</td>
+                        <td>4:30 - 6:00</td>
+                        <td>
+                            <a href="https://www.microsoft.com/en/microsoft-teams/log-in" target="_blank" class="platform-link">
+                                <span class="icon-circle icon-teams">T</span>
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>الثلاثاء</td>
+                        <td>7:00 - 8:00</td>
+                        <td>
+                            <a href="https://zoom.us" target="_blank" class="platform-link">
+                                <span class="icon-circle icon-zoom">Z</span>
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>الأربعاء</td>
+                        <td>4:00 - 7:00</td>
+                        <td>
+                            <a href="https://www.microsoft.com/en/microsoft-teams/log-in" target="_blank" class="platform-link">
+                                <span class="icon-circle icon-teams">T</span>
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="lang-en">
+                <h2 class="card-title">University Schedule</h2>
+                <table class="schedule-table">
+                    <thead>
+                    <tr>
+                        <th>Day</th>
+                        <th>Time</th>
+                        <th>Platform</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>Sunday</td>
+                        <td>5:00 - 6:00</td>
+                        <td>
+                            <a href="https://telegram.org" target="_blank" class="platform-link">
+                                <span class="icon-circle icon-telegram">Tg</span>
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Monday</td>
+                        <td>4:30 - 6:00</td>
+                        <td>
+                            <a href="https://www.microsoft.com/en/microsoft-teams/log-in" target="_blank" class="platform-link">
+                                <span class="icon-circle icon-teams">T</span>
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Tuesday</td>
+                        <td>7:00 - 8:00</td>
+                        <td>
+                            <a href="https://zoom.us" target="_blank" class="platform-link">
+                                <span class="icon-circle icon-zoom">Z</span>
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Wednesday</td>
+                        <td>4:00 - 7:00</td>
+                        <td>
+                            <a href="https://www.microsoft.com/en/microsoft-teams/log-in" target="_blank" class="platform-link">
+                                <span class="icon-circle icon-teams">T</span>
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- مشرفين المادة -->
+        <section class="card">
+            <div class="lang-ar">
+                <h2 class="card-title">مشرفين المادة</h2>
+
+                <div class="supervisor-card supervisor-main">
+                    <div class="supervisor-icon">👤</div>
+                    <div class="supervisor-text">
+                        <h4>البروفيسور جراح محمد الجراح</h4>
+                        <p>+962 7 7898 9770</p>
+                    </div>
+                </div>
+
+                <div class="supervisor-card supervisor-secondary">
+                    <div class="supervisor-icon">📘</div>
+                    <div class="supervisor-text">
+                        <h4>الدكتور أحمد المرعي</h4>
+                        <p>مشرف مادة تعلّم الـ HTML<br>atm.atm1994@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lang-en">
+                <h2 class="card-title">Course Supervisors</h2>
+
+                <div class="supervisor-card supervisor-main">
+                    <div class="supervisor-icon">👤</div>
+                    <div class="supervisor-text">
+                        <h4>Professor Jarrah Mohammad Al-Jarrah</h4>
+                        <p>+962 7 7898 9770</p>
+                    </div>
+                </div>
+
+                <div class="supervisor-card supervisor-secondary">
+                    <div class="supervisor-icon">📘</div>
+                    <div class="supervisor-text">
+                        <h4>Dr. Ahmed Al-Muray</h4>
+                        <p>HTML Course Supervisor<br>atm.atm1994@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- منصات تواصل الجامعة -->
+        <section class="card contact-card">
+            <div class="lang-ar">
+                <h2 class="card-title">منصات تواصل الجامعة</h2>
+
+                <a href="https://telegram.org" target="_blank" class="platform-btn">
+                    <div class="platform-left">
+                        <span class="platform-arrow">‹</span>
+                        <span>Telegram</span>
+                    </div>
+                    <span class="icon-circle icon-telegram">Tg</span>
+                </a>
+
+                <a href="https://www.microsoft.com/en/microsoft-teams/log-in" target="_blank" class="platform-btn">
+                    <div class="platform-left">
+                        <span class="platform-arrow">‹</span>
+                        <span class="platform-teams-name">Microsoft Teams</span>
+                    </div>
+                    <span class="icon-circle icon-teams">T</span>
+                </a>
+
+                <a href="https://zoom.us" target="_blank" class="platform-btn">
+                    <div class="platform-left">
+                        <span class="platform-arrow">‹</span>
+                        <span>Zoom</span>
+                    </div>
+                    <span class="icon-circle icon-zoom">Z</span>
+                </a>
+            </div>
+
+            <div class="lang-en">
+                <h2 class="card-title">University Communication Platforms</h2>
+
+                <a href="https://telegram.org" target="_blank" class="platform-btn">
+                    <div class="platform-left">
+                        <span class="platform-arrow">‹</span>
+                        <span>Telegram</span>
+                    </div>
+                    <span class="icon-circle icon-telegram">Tg</span>
+                </a>
+
+                <a href="https://www.microsoft.com/en/microsoft-teams/log-in" target="_blank" class="platform-btn">
+                    <div class="platform-left">
+                        <span class="platform-arrow">‹</span>
+                        <span class="platform-teams-name">Microsoft Teams</span>
+                    </div>
+                    <span class="icon-circle icon-teams">T</span>
+                </a>
+
+                <a href="https://zoom.us" target="_blank" class="platform-btn">
+                    <div class="platform-left">
+                        <span class="platform-arrow">‹</span>
+                        <span>Zoom</span>
+                    </div>
+                    <span class="icon-circle icon-zoom">Z</span>
+                </a>
+            </div>
+        </section>
+
+        <div class="footer">
+            N9 × IUM
+        </div>
+    </main>
+</div>
+
+<script>
+    function toggleLanguage() {
+        const body = document.body;
+        const btn  = document.querySelector(".lang-switch");
+
+        if (body.classList.contains("en")) {
+            body.classList.remove("en");
+            btn.textContent = "English 🌐";
+        } else {
+            body.classList.add("en");
+            btn.textContent = "Arabic 🌐";
+        }
+    }
+</script>
+</body>
+</html>
